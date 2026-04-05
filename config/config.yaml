@@ -1,0 +1,109 @@
+﻿stocks:
+  - code: "600900"
+    name: "长江电力"
+    market: "sh"
+    type: "stock"
+  - code: "601328"
+    name: "交通银行"
+    market: "sh"
+    type: "stock"
+  - code: "515080"
+    name: "中证红利ETF"
+    market: "sh"
+    type: "etf"
+  - code: "520550"
+    name: "港股红利低波ETF"
+    market: "sh"
+    type: "hk_etf"
+  - code: "513650"
+    name: "标普500ETF南方"
+    market: "sh"
+    type: "us_etf"
+    index: "^GSPC"
+
+alert_conditions:
+  down_percent: -3.0
+  up_percent: 5.0
+  volume_multiplier: 2.0
+
+trading_hours:
+  morning_start: "09:30"
+  morning_end: "11:30"
+  afternoon_start: "13:00"
+  afternoon_end: "15:00"
+
+check_interval: 5
+daily_report_time: "15:10"
+monthly_investment: 4000
+
+target_allocations:
+  标普500ETF南方: 40
+  中证红利ETF: 15
+  港股红利低波ETF: 15
+  长江电力: 15
+  交通银行: 15
+
+notification:
+  wechat_enabled: false
+  email_enabled: true
+
+dynamic_rebalance:
+  enabled: true
+  deviation_threshold: 3.0
+
+iopv_monitor:
+  enabled: true
+  symbol: "513650"
+  name: "标普500ETF南方"
+  premium_threshold: 3.0
+  pause_on_high_premium: true
+
+email_config:
+  smtp_server: "smtp.qq.com"
+  smtp_port: 465
+  sender_email: "374186226@qq.com"
+  sender_password: "shksuimphspxbidc"
+  receiver_email: "374186226@qq.com"
+
+wechat_push:
+  serverchan_sendkey: ""
+  wechat_robot_webhook: ""
+
+macro_calendar:
+  - date: "2026-04-10"
+    name: "CPI"
+    time: "20:30"
+    expected: "3.1%"
+    previous: "3.0%"
+  - date: "2026-04-29"
+    name: "FOMC"
+    time: "02:00"
+    expected: "维持利率"
+    previous: "维持利率"
+  - date: "2026-05-02"
+    name: "非农"
+    time: "20:30"
+    expected: "20万"
+    previous: "25万"
+  - date: "2026-05-14"
+    name: "CPI"
+    time: "20:30"
+    expected: "3.0%"
+    previous: "3.1%"
+
+upcoming_dividends:
+  - code: "600900"
+    name: "长江电力"
+    ex_dividend_date: "2026-05-20"
+    dividend_per_share: "0.94"
+  - code: "601328"
+    name: "交通银行"
+    ex_dividend_date: "2026-06-10"
+    dividend_per_share: "0.38"
+  - code: "515080"
+    name: "中证红利ETF"
+    ex_dividend_date: "2026-04-18"
+    dividend_per_share: "0.08"
+
+data_dir: "./data"
+logs_dir: "./logs"

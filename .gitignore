@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+venv/
+env/
+
+logs/
+data/
+
+.streamlit/
+.claude/
+
+.DS_Store
+Thumbs.db
